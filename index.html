@@ -3,12 +3,251 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Portfolio</title>
-  <meta name="description" content="Personal portfolio website.">
+  <title>Zahra Mohammadi, product designer and design engineer</title>
+  <meta name="description" content="Zahra Mohammadi is a product designer and design engineer in Tehran. She designs B2B CRM and ERP platforms at Bridge and co-founded Piramun, a 3D virtual room tour platform.">
+  <meta name="theme-color" content="#e7e5e1">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Zahra Mohammadi, product designer and design engineer">
+  <meta property="og:description" content="Product designer and design engineer in Tehran. B2B CRM and ERP platforms at Bridge, co-founder of Piramun.">
+  <meta property="og:url" content="https://nothingbutzar-lab.github.io/portfolio/">
+  <!-- TODO: add a 1200x630 share image at assets/og-image.png. The file does not exist yet. -->
+  <meta property="og:image" content="https://nothingbutzar-lab.github.io/portfolio/assets/og-image.png">
+
+  <link rel="preload" href="assets/fonts/inter-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
+  <!--
+    Inline on purpose: this has to run before the first paint, which a deferred file cannot do.
+    It applies the saved theme, and when the visitor arrives through the page wipe (see js/main.js)
+    it starts the page covered, so the new page does not flash before the panel lifts.
+  -->
+  <script>
+    (function () {
+      var root = document.documentElement;
+      try {
+        var theme = localStorage.getItem('theme');
+        if (theme === 'dark' || theme === 'light') root.dataset.theme = theme;
+      } catch (e) { /* storage blocked */ }
+      try {
+        var arriving = sessionStorage.getItem('wipe') === '1';
+        sessionStorage.removeItem('wipe');
+        var nav = performance.getEntriesByType('navigation')[0];
+        var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (arriving && !still && (!nav || nav.type === 'navigate')) {
+          window.__wipeIn = true;
+          root.classList.add('wipe-boot');
+          // Safety net: never leave the page covered if js/main.js fails to load.
+          setTimeout(function () { root.classList.remove('wipe-boot'); }, 4000);
+        }
+      } catch (e) { /* storage blocked */ }
+    })();
+  </script>
+  <script src="js/main.js" defer></script>
 </head>
 <body>
-  <main>
-    <h1>Hello, world!</h1>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <a class="logo" href="#about" aria-label="Zahra Mohammadi, back to top">Zahra Mohammadi</a>
+
+    <div class="header-actions">
+      <a class="action action--strong" href="assets/zahra-mohammadi-resume.pdf" download>
+        <img class="icon" src="assets/icons/arrow-down-to-bracket.svg" alt="" width="12" height="12">
+        <span><span class="action__extra">Download </span>Resume</span>
+      </a>
+      <!-- The two toggles need JavaScript, so they stay hidden until js/main.js enables them. -->
+      <button class="action action--sound" id="sound-toggle" type="button" aria-label="Sound" aria-pressed="true" hidden>Sound on</button>
+      <button class="action" id="theme-toggle" type="button" hidden>
+        <img class="icon" src="assets/icons/moon.svg" alt="" width="12" height="12">
+        <span data-label>Dark</span>
+      </button>
+    </div>
+  </header>
+
+  <nav class="ruler" id="ruler" aria-label="Sections">
+    <!-- Decorative dial: one long tick per section with four short ticks between. Animated by js/main.js. -->
+    <div class="ruler__ticks" aria-hidden="true">
+      <span class="ruler__tick ruler__tick--major"></span><span class="ruler__tick"></span><span class="ruler__tick"></span><span class="ruler__tick"></span><span class="ruler__tick"></span>
+      <span class="ruler__tick ruler__tick--major"></span><span class="ruler__tick"></span><span class="ruler__tick"></span><span class="ruler__tick"></span><span class="ruler__tick"></span>
+      <span class="ruler__tick ruler__tick--major"></span><span class="ruler__tick"></span><span class="ruler__tick"></span><span class="ruler__tick"></span><span class="ruler__tick"></span>
+      <span class="ruler__tick ruler__tick--major"></span>
+    </div>
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#works">Works</a></li>
+      <li><a href="#playground">Playground</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <main id="main">
+
+    <!-- About -->
+    <section class="section section--about" id="about" data-section>
+      <div class="hero">
+        <div class="hero__title">
+          <h1>Zahra Mohammadi</h1>
+          <p class="roles">
+            <span>Product designer</span>
+            <span class="roles__slash" aria-hidden="true">/</span>
+            <span>Design engineer</span>
+          </p>
+        </div>
+
+        <div class="prose">
+          <p>I’m Zahra, a product designer and design engineer. I design the software businesses run on all day, and I try to make the complicated parts feel simple. <a href="#works">Some of my favourite work is just below.</a></p>
+          <p>These days I design in code as much as in Figma. I care most about the small details, the ones people only notice when they’re missing.</p>
+        </div>
+
+        <!-- Magnetic link: leans toward the cursor and shows the preview image above it (js/main.js). -->
+        <p class="currently">Currently building interactions at <a class="magnet" href="https://ibcbridge.info/" target="_blank" rel="noopener noreferrer" data-magnet data-preview="assets/previews/bridge.png">Bridge</a></p>
+
+        <div class="cta">
+          <a class="button" href="#contact" data-magnet="0.25">
+            <span>Let’s work together</span>
+            <img class="icon" src="assets/icons/arrow-right-long.svg" alt="" width="16" height="16">
+          </a>
+          <p class="note">Open to full-time roles and select freelance work</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Works: a pinned row of cards that moves sideways as the page scrolls -->
+    <section class="section section--bleed" id="works" data-section aria-labelledby="works-title">
+      <!-- No visible heading: the cards speak for themselves. This one is for screen readers. -->
+      <h2 class="visually-hidden" id="works-title">Works</h2>
+
+      <!--
+        Each card: a 3:2 picture from assets/works/, with the card content wrapped in
+        <a class="work__link" href="..." data-wipe="Project name"> pointing at the project page.
+      -->
+      <div class="works-track" id="works-track">
+        <div class="works-sticky" data-reveal>
+          <div class="works-rail" id="works-rail" role="group" tabindex="0" aria-label="Projects, scroll sideways">
+            <article class="work" id="work-bridge-crm" data-cursor-label="Open project">
+              <a class="work__link" href="bridge-crm.html" draggable="false" data-wipe="Bridge CRM">
+                <div class="work__frame">
+                  <img src="assets/works/bridge-crm/onboarding-tablet-960.webp" srcset="assets/works/bridge-crm/onboarding-tablet-960.webp 960w, assets/works/bridge-crm/onboarding-tablet-1920.webp 1920w" sizes="(min-width: 640px) min(960px, 90vw), 82vw" alt="The Bridge onboarding screen on a tablet held in two hands" width="1920" height="1280" loading="lazy" decoding="async" draggable="false">
+                </div>
+                <div class="work__body">
+                  <div class="work__head">
+                    <div>
+                      <h3>Bridge CRM</h3>
+                      <p class="work__meta">A B2B CRM used by 250 businesses</p>
+                    </div>
+                    <p class="work__meta">2026 – Present</p>
+                  </div>
+                </div>
+              </a>
+            </article>
+
+            <article class="work" id="work-bridge-erp" data-cursor-label="Open project">
+              <a class="work__link" href="bridge-erp.html" draggable="false" data-wipe="Bridge ERP">
+                <div class="work__frame">
+                  <img src="assets/works/bridge-erp/landing-laptop-960.webp" srcset="assets/works/bridge-erp/landing-laptop-960.webp 960w, assets/works/bridge-erp/landing-laptop-1920.webp 1920w" sizes="(min-width: 640px) min(960px, 90vw), 82vw" alt="The Bridge landing page on a laptop resting on a concrete ledge, lit from the side" width="1920" height="1280" loading="lazy" decoding="async" draggable="false">
+                </div>
+                <div class="work__body">
+                  <div class="work__head">
+                    <div>
+                      <h3>Bridge ERP</h3>
+                      <p class="work__meta">An ERP of 16 integrated apps</p>
+                    </div>
+                    <p class="work__meta">2026 – Present</p>
+                  </div>
+                </div>
+              </a>
+            </article>
+
+            <article class="work" id="work-piramun" data-cursor-label="Open project">
+              <a class="work__link" href="piramun.html" draggable="false" data-wipe="Piramun">
+                <div class="work__frame">
+                  <img src="assets/works/piramun/room-name-phone-960.webp" srcset="assets/works/piramun/room-name-phone-960.webp 960w, assets/works/piramun/room-name-phone-1920.webp 1920w" sizes="(min-width: 640px) min(960px, 90vw), 82vw" alt="The Piramun app on a phone, asking what the room is called, in front of a living room with a mustard sofa" width="1920" height="1280" loading="lazy" decoding="async" draggable="false">
+                </div>
+                <div class="work__body">
+                  <div class="work__head">
+                    <div>
+                      <h3>Piramun</h3>
+                      <p class="work__meta">3D virtual room tours for real estate</p>
+                    </div>
+                    <p class="work__meta">2026 – Present</p>
+                  </div>
+                </div>
+              </a>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Playground -->
+    <section class="section" id="playground" data-section>
+      <header class="section-head" data-reveal>
+        <h2>Playground</h2>
+        <p>Explorations and concept designs.</p>
+      </header>
+
+      <!--
+        Pictures flow into one or two columns, each at its own shape. The first six are always
+        shown; the rest sit in the <details> and appear when "See all" is pressed (no JavaScript).
+        The first six are ordered so that the two columns end at about the same height.
+      -->
+      <ul class="tiles" data-reveal>
+        <li class="tile"><img src="assets/playground/tutor-hero-720.webp" srcset="assets/playground/tutor-hero-720.webp 720w, assets/playground/tutor-hero-1440.webp 1440w" sizes="(min-width: 720px) min(46vw, 594px), 92vw" alt="Landing page for a tutoring platform: the headline “Find Your Perfect Teacher, Learn Your Way” above a search form, with sticker illustrations around it" width="1440" height="931" loading="lazy" decoding="async"></li>
+        <li class="tile"><img src="assets/playground/onboarding-phones-720.webp" srcset="assets/playground/onboarding-phones-720.webp 720w, assets/playground/onboarding-phones-1440.webp 1440w" sizes="(min-width: 720px) min(46vw, 594px), 92vw" alt="Four dark phone screens of an onboarding flow: welcome, create account, verification code and choosing topics" width="1440" height="710" loading="lazy" decoding="async"></li>
+        <li class="tile"><img src="assets/playground/beauty-hero-dark-720.webp" srcset="assets/playground/beauty-hero-dark-720.webp 720w, assets/playground/beauty-hero-dark-1440.webp 1440w" sizes="(min-width: 720px) min(46vw, 594px), 92vw" alt="A dark landing page for a beauty shop, with a portrait and three product cards" width="1440" height="1024" loading="lazy" decoding="async"></li>
+        <li class="tile"><img src="assets/playground/tutor-schedule-720.webp" srcset="assets/playground/tutor-schedule-720.webp 720w, assets/playground/tutor-schedule-1440.webp 1440w" sizes="(min-width: 720px) min(46vw, 594px), 92vw" alt="A tutor’s schedule: a month of booked sessions as coloured cards, with a calendar and upcoming sessions at the side" width="1440" height="931" loading="lazy" decoding="async"></li>
+        <li class="tile"><img src="assets/playground/tutor-skills-720.webp" srcset="assets/playground/tutor-skills-720.webp 720w, assets/playground/tutor-skills-1440.webp 1440w" sizes="(min-width: 720px) min(46vw, 594px), 92vw" alt="A dark section titled “Over 300 Skills To Master” with colourful subject tags scattered across it" width="1440" height="702" loading="lazy" decoding="async"></li>
+        <li class="tile"><img src="assets/playground/beauty-hero-light-720.webp" srcset="assets/playground/beauty-hero-light-720.webp 720w, assets/playground/beauty-hero-light-1440.webp 1440w" sizes="(min-width: 720px) min(46vw, 594px), 92vw" alt="A light landing page for a beauty shop, with product categories and a portrait on a red background" width="1440" height="1024" loading="lazy" decoding="async"></li>
+      </ul>
+
+      <details class="more">
+        <summary class="button">See all</summary>
+        <ul class="tiles">
+          <li class="tile"><img src="assets/playground/tutor-inbox-720.webp" srcset="assets/playground/tutor-inbox-720.webp 720w, assets/playground/tutor-inbox-1440.webp 1440w" sizes="(min-width: 720px) min(46vw, 594px), 92vw" alt="A tutor’s inbox: a list of unread messages beside a lesson request with buttons to accept or decline" width="1440" height="931" loading="lazy" decoding="async"></li>
+          <li class="tile"><img src="assets/playground/studio-landing-720.webp" srcset="assets/playground/studio-landing-720.webp 720w, assets/playground/studio-landing-1440.webp 1440w" sizes="(min-width: 720px) min(46vw, 594px), 92vw" alt="A studio landing page with the headline “Designing digital products built on clarity and precision” beside an abstract chrome shape" width="1440" height="1024" loading="lazy" decoding="async"></li>
+          <li class="tile"><img src="assets/playground/tutor-earnings-720.webp" srcset="assets/playground/tutor-earnings-720.webp 720w, assets/playground/tutor-earnings-1440.webp 1440w" sizes="(min-width: 720px) min(46vw, 594px), 92vw" alt="A tutor’s earnings page: a revenue chart, payout cards and a table of transactions" width="1440" height="931" loading="lazy" decoding="async"></li>
+          <li class="tile"><img src="assets/playground/doc-editor-720.webp" srcset="assets/playground/doc-editor-720.webp 720w, assets/playground/doc-editor-1440.webp 1440w" sizes="(min-width: 720px) min(46vw, 594px), 92vw" alt="A dark collaborative document editor with highlighted passages and other people’s cursors" width="1440" height="1024" loading="lazy" decoding="async"></li>
+          <li class="tile"><img src="assets/playground/tutor-cta-720.webp" srcset="assets/playground/tutor-cta-720.webp 720w, assets/playground/tutor-cta-1440.webp 1440w" sizes="(min-width: 720px) min(46vw, 594px), 92vw" alt="A yellow call-to-action card on an orange grid: “You Can Become A Tutor Too!”" width="1440" height="500" loading="lazy" decoding="async"></li>
+          <li class="tile"><img src="assets/playground/doc-conflict-720.webp" srcset="assets/playground/doc-conflict-720.webp 720w, assets/playground/doc-conflict-1440.webp 1440w" sizes="(min-width: 720px) min(46vw, 594px), 92vw" alt="The same editor with a dialog comparing two people’s changes after a version conflict" width="1440" height="1024" loading="lazy" decoding="async"></li>
+          <li class="tile"><img src="assets/playground/shop-dashboard-720.webp" srcset="assets/playground/shop-dashboard-720.webp 720w, assets/playground/shop-dashboard-1440.webp 1440w" sizes="(min-width: 720px) min(46vw, 594px), 92vw" alt="A shop dashboard with performance figures, a revenue chart and recent activity" width="1440" height="1024" loading="lazy" decoding="async"></li>
+          <li class="tile"><img src="assets/playground/guitar-tab-720.webp" srcset="assets/playground/guitar-tab-720.webp 720w, assets/playground/guitar-tab-1440.webp 1440w" sizes="(min-width: 720px) min(46vw, 594px), 92vw" alt="A dark song page showing guitar tablature, with playback controls along the bottom" width="1440" height="936" loading="lazy" decoding="async"></li>
+          <li class="tile"><img src="assets/playground/finance-dashboard-720.webp" srcset="assets/playground/finance-dashboard-720.webp 720w, assets/playground/finance-dashboard-1440.webp 1440w" sizes="(min-width: 720px) min(46vw, 594px), 92vw" alt="A finance dashboard with account cards, an overview chart, a spending limit and transactions" width="1440" height="986" loading="lazy" decoding="async"></li>
+        </ul>
+      </details>
+    </section>
+
+    <!-- Contact -->
+    <section class="section" id="contact" data-section>
+      <header class="section-head" data-reveal>
+        <h2>Contact</h2>
+        <p>Based in Tehran, Iran<span id="local-time"></span></p>
+      </header>
+
+      <p class="prose" data-reveal>Have a role or a project in mind? I’d like to hear about it.</p>
+
+      <dl class="contact" data-reveal>
+        <div class="contact__row">
+          <dt>Mail</dt>
+          <dd>
+            <a href="mailto:nothing.but.zar@gmail.com">nothing.but.zar@gmail.com</a>
+            <button class="copy" type="button" data-copy="nothing.but.zar@gmail.com" hidden>Copy</button>
+          </dd>
+        </div>
+        <div class="contact__row">
+          <dt>Phone</dt>
+          <dd><a href="tel:+989912330243">+98 991 233 0243</a></dd>
+        </div>
+        <div class="contact__row">
+          <dt>Résumé</dt>
+          <dd><a href="assets/zahra-mohammadi-resume.pdf" download>Download PDF</a></dd>
+        </div>
+      </dl>
+    </section>
   </main>
+
+  <footer class="site-footer">
+    <p>© 2026 Zahra Mohammadi</p>
+    <a href="#about">Back to top ↑</a>
+  </footer>
 </body>
 </html>

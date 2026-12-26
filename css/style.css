@@ -1,0 +1,1597 @@
+/* ==========================================================================
+   Fonts (self-hosted, latin subsets, SIL Open Font License)
+   ========================================================================== */
+
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url("../assets/fonts/inter-latin-var.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Fasthand";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../assets/fonts/fasthand-latin.woff2") format("woff2");
+}
+
+/* ==========================================================================
+   Tokens
+   ========================================================================== */
+
+:root {
+  /* Colour: light theme, from the Figma design */
+  --paper: #e7e5e1;
+  --surface: #efedea;
+  --ink: #1a1a1a;
+  --text: #262626;
+  /* The design uses #999 here. #666 is the lightest grey that passes WCAG AA on --paper. */
+  --muted: #666666;
+  --faint: #d9d9d9;
+  --tick: #bfbfbf;
+  --line: #d3d1cc;
+  --on-ink: #ffffff;
+  --icon-filter: none;
+  --cursor: #ffffff;
+  --preview-bg: #121212;
+  --preview-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+  /* Page wipe: the panel is the opposite of the page, dark on the light theme and light on the dark one. */
+  --wipe-bg: #121212;
+  --wipe-ink: #ffffff;
+  /* White that is blended with "difference", so it reads on any background (floating header). */
+  --blend: #ffffff;
+
+  /* Type */
+  --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-script: "Fasthand", "Snell Roundhand", "Brush Script MT", cursive;
+  --text-xs: 0.75rem;    /* 12px */
+  --text-sm: 0.8125rem;  /* 13px */
+  --text-md: 0.875rem;   /* 14px */
+  --text-base: 1rem;     /* 16px */
+  --text-lg: 1.25rem;    /* 20px */
+  --text-xl: 1.5rem;     /* 24px */
+  --text-2xl: 2.25rem;   /* 36px */
+  --text-3xl: 3rem;      /* 48px */
+  --leading: 1.7;
+
+  /* Space */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 20px;
+  --space-5: 32px;
+  --space-6: 48px;
+  --space-7: 72px;
+  --space-8: 120px;
+
+  /* Layout */
+  --measure: 640px;
+  --wide: 1200px;
+  --project: 1000px;
+  --gutter: 20px;
+  --header-h: 64px;
+  --radius: 12px;
+  --radius-lg: 16px;
+  --pill: 100px;
+
+  /* Motion */
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --ease-header: cubic-bezier(0.32, 0.72, 0, 1);
+
+  color-scheme: light;
+}
+
+/* Dark theme: follows the system unless the visitor picked light with the toggle. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #161615;
+    --surface: #1f1e1d;
+    --ink: #edebe7;
+    --text: #d6d4cf;
+    --muted: #9c9a95;
+    --faint: #3d3c3a;
+    --tick: #4a4947;
+    --line: #2e2d2b;
+    --on-ink: #161615;
+    --icon-filter: invert(1);
+    --wipe-bg: #e8e8e8;
+    --wipe-ink: #121212;
+    color-scheme: dark;
+  }
+}
+
+/* Same values, applied when the visitor picked dark with the toggle. */
+:root[data-theme="dark"] {
+  --paper: #161615;
+  --surface: #1f1e1d;
+  --ink: #edebe7;
+  --text: #d6d4cf;
+  --muted: #9c9a95;
+  --faint: #3d3c3a;
+  --tick: #4a4947;
+  --line: #2e2d2b;
+  --on-ink: #161615;
+  --icon-filter: invert(1);
+  --wipe-bg: #e8e8e8;
+  --wipe-ink: #121212;
+  color-scheme: dark;
+}
+
+@media (min-width: 640px) {
+  :root {
+    --gutter: 40px;
+    --header-h: 80px;
+  }
+}
+
+@media (min-width: 1040px) {
+  :root {
+    --gutter: 80px;
+  }
+}
+
+/* ==========================================================================
+   Base
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: var(--text-base);
+  font-weight: 400;
+  line-height: var(--leading);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1,
+h2,
+h3,
+p,
+ul,
+dl,
+dd {
+  margin: 0;
+}
+
+h1,
+h2,
+h3 {
+  font-weight: 400;
+}
+
+ul {
+  padding: 0;
+  list-style: none;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+}
+
+button {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* Present for screen readers, invisible on screen. */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+.icon {
+  flex: none;
+  filter: var(--icon-filter);
+}
+
+.skip-link {
+  position: absolute;
+  top: var(--space-2);
+  left: var(--space-2);
+  z-index: 100;
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--pill);
+  background: var(--ink);
+  color: var(--on-ink);
+  font-size: var(--text-md);
+  text-decoration: none;
+  transform: translateY(-200%);
+}
+
+.skip-link:focus {
+  transform: none;
+}
+
+/* ==========================================================================
+   Header
+   ========================================================================== */
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  height: var(--header-h);
+  padding: 0 var(--gutter);
+  background: var(--paper);
+}
+
+@supports (background: color-mix(in srgb, red 50%, transparent)) {
+  .site-header {
+    background: color-mix(in srgb, var(--paper) 82%, transparent);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+  }
+}
+
+/* Project page: the header floats over the cover picture. Its content is white, blended with
+   "difference", so it stays readable over the picture and over the page in both themes.
+   js/main.js adds "is-hidden" while the visitor scrolls down and removes it on the way up. */
+.site-header--float {
+  position: fixed;
+  right: 0;
+  left: 0;
+  background: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  mix-blend-mode: difference;
+}
+
+.site-header--float .logo,
+.site-header--float .action {
+  color: var(--blend);
+}
+
+.site-header--float .action:not(.action--strong) {
+  opacity: 0.7;
+}
+
+.site-header--float .action:not(.action--strong):hover {
+  opacity: 1;
+}
+
+.site-header--float .icon {
+  filter: invert(1);
+}
+
+.site-header--float :focus-visible {
+  outline-color: var(--blend);
+}
+
+.site-header--float.is-hidden {
+  transform: translateY(-120%);
+}
+
+/* Never hide it from someone who is tabbing through it. */
+.site-header--float:focus-within {
+  transform: none;
+}
+
+.logo {
+  color: var(--ink);
+  font-family: var(--font-script);
+  font-size: var(--text-lg);
+  line-height: 1.2;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.action {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: var(--space-2) 0;
+  color: var(--muted);
+  font-size: var(--text-xs);
+  line-height: 1.25;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color 0.2s;
+}
+
+.action--strong,
+.action:hover {
+  color: var(--ink);
+}
+
+.action--strong:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* Small screens: shorten the résumé label and drop the sound toggle to keep the bar on one line. */
+.action__extra {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.action--sound {
+  display: none;
+}
+
+@media (min-width: 480px) {
+  .action__extra {
+    position: static;
+    width: auto;
+    height: auto;
+    overflow: visible;
+    clip-path: none;
+  }
+
+  .action--sound {
+    display: inline-flex;
+  }
+}
+
+/* ==========================================================================
+   Section navigation
+   Small screens: a floating pill at the bottom.
+   Wide screens: the ruler from the design, fixed to the left edge.
+   ========================================================================== */
+
+.ruler {
+  position: fixed;
+  left: 50%;
+  bottom: max(16px, env(safe-area-inset-bottom));
+  z-index: 20;
+  padding: var(--space-1);
+  border: 1px solid var(--line);
+  border-radius: var(--pill);
+  background: var(--surface);
+  transform: translateX(-50%);
+}
+
+.ruler ul {
+  display: flex;
+  gap: 2px;
+}
+
+.ruler a {
+  display: block;
+  padding: 6px 12px;
+  border-radius: var(--pill);
+  color: var(--muted);
+  font-size: var(--text-sm);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color 0.2s, background-color 0.2s;
+}
+
+.ruler a:hover {
+  color: var(--ink);
+}
+
+.ruler a[aria-current] {
+  background: var(--ink);
+  color: var(--on-ink);
+}
+
+.ruler__ticks {
+  display: none;
+}
+
+@media (min-width: 1040px) {
+  .ruler {
+    left: 0;
+    top: 50%;
+    bottom: auto;
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 0 40px;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    transform: translateY(-50%);
+  }
+
+  /* 16 ticks, 10px apart. Each tick reads --i (0 to 1): how close the scroll position is to it. */
+  .ruler__ticks {
+    display: flex;
+    flex: none;
+    flex-direction: column;
+    gap: 9px;
+    width: 20px;
+  }
+
+  .ruler__tick {
+    width: 8px;
+    height: 1px;
+    border-radius: 1px;
+    background: var(--tick);
+    background: color-mix(in srgb, var(--ink) calc(var(--i, 0) * 100%), var(--tick));
+    transform: scaleX(calc(1 + 1.5 * var(--i, 0)));
+    transform-origin: left center;
+  }
+
+  .ruler__tick--major {
+    background: var(--ink);
+  }
+
+  /* Labels sit beside their long tick, 50px apart. */
+  .ruler ul {
+    position: relative;
+    display: block;
+    height: 151px;
+  }
+
+  .ruler li {
+    position: absolute;
+    top: 0.5px;
+    left: 0;
+  }
+
+  .ruler li:nth-child(2) {
+    top: 50.5px;
+  }
+
+  .ruler li:nth-child(3) {
+    top: 100.5px;
+  }
+
+  .ruler li:nth-child(4) {
+    top: 150.5px;
+  }
+
+  .ruler a,
+  .ruler a[aria-current] {
+    padding: 8px 0;
+    border-radius: 0;
+    background: none;
+    color: var(--muted);
+    font-size: var(--text-base);
+    line-height: 1;
+    transform: translateY(-50%);
+  }
+
+  .ruler a:hover,
+  .ruler a[aria-current] {
+    color: var(--ink);
+  }
+
+  .ruler a[aria-current] {
+    transform: translate(4px, -50%);
+  }
+}
+
+/* The dial shows scroll position, so the browser's own scrollbar is hidden wherever the
+   dial is on screen and running (wide screens, JavaScript on). Scrolling itself is unchanged. */
+/* Pages without the dial (class "no-dial" on <html>) keep their scrollbar. */
+@media (min-width: 1040px) {
+  html.js:not(.no-dial) {
+    scrollbar-width: none;
+  }
+
+  html.js:not(.no-dial)::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* ==========================================================================
+   Magnetic link and its hover preview card
+   ========================================================================== */
+
+a.magnet {
+  position: relative;
+  display: inline-block;
+  color: var(--muted);
+  line-height: 1.25;
+  text-decoration: none;
+}
+
+/* Resting underline, and a darker one that sweeps across on hover. */
+a.magnet::before,
+a.magnet::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 1px;
+  background: var(--muted);
+  pointer-events: none;
+}
+
+a.magnet::after {
+  background: var(--ink);
+  transform: scaleX(0);
+  transform-origin: left center;
+}
+
+a.magnet:hover,
+a.magnet:focus-visible,
+a.magnet.is-hot {
+  color: var(--ink);
+}
+
+a.magnet:hover::after,
+a.magnet:focus-visible::after,
+a.magnet.is-hot::after {
+  transform: scaleX(1);
+}
+
+/* Preview card: js/main.js adds it to the page and moves .preview to the cursor. */
+.preview {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 999;
+  pointer-events: none;
+  will-change: transform;
+}
+
+/* 200x112 card, centred on the cursor and sitting 20px above it. */
+.preview__card {
+  width: 200px;
+  height: 112px;
+  margin: -132px 0 0 -100px;
+  overflow: hidden;
+  border-radius: var(--radius);
+  background: var(--preview-bg);
+  box-shadow: var(--preview-shadow);
+  opacity: 0;
+  transform: scale(0.8);
+}
+
+.preview.is-open .preview__card {
+  opacity: 1;
+  transform: none;
+}
+
+.preview img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ==========================================================================
+   Custom cursor (added by js/main.js on devices with a mouse)
+   ========================================================================== */
+
+.has-custom-cursor,
+.has-custom-cursor * {
+  cursor: none !important;
+}
+
+.cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 1000;
+  opacity: 0;
+  pointer-events: none;
+  /* White plus "difference" inverts whatever is underneath, so the dot shows on both themes. */
+  mix-blend-mode: difference;
+  will-change: transform;
+}
+
+.cursor.is-visible {
+  opacity: 1;
+}
+
+.cursor__dot {
+  width: 12px;
+  height: 12px;
+  border: 1px solid var(--cursor);
+  border-radius: 50%;
+  background: var(--cursor);
+  transform: translate(-50%, -50%);
+}
+
+/* Over links and buttons the dot opens into a ring. */
+.cursor.is-hot .cursor__dot {
+  width: 24px;
+  height: 24px;
+  background: transparent;
+}
+
+/* Over a project card the dot grows into a filled disc with a label. The label is black:
+   under "difference" blending black leaves the page untouched, so the words show through
+   in the page colour against the inverted disc, in both themes. */
+.cursor__dot {
+  display: grid;
+  place-items: center;
+}
+
+.cursor__label {
+  color: #000000;
+  font-size: var(--text-xs);
+  line-height: 1;
+  white-space: nowrap;
+  opacity: 0;
+}
+
+.cursor.has-label .cursor__dot {
+  width: 96px;
+  height: 96px;
+  background: var(--cursor);
+}
+
+.cursor.has-label .cursor__label {
+  opacity: 1;
+}
+
+.cursor.is-down .cursor__dot {
+  transform: translate(-50%, -50%) scale(0.8);
+}
+
+/* ==========================================================================
+   Sections
+   ========================================================================== */
+
+.section {
+  width: min(100% - 2 * var(--gutter), var(--measure));
+  margin-inline: auto;
+  padding-block: var(--space-7);
+  scroll-margin-top: var(--header-h);
+}
+
+/* The hero fills the first screen on its own. */
+.section--about {
+  padding-block: 0;
+}
+
+@media (min-width: 1040px) {
+  .section {
+    padding-block: var(--space-8);
+  }
+
+  .section--about {
+    padding-block: 0;
+  }
+}
+
+.section-head {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  margin-bottom: var(--space-5);
+}
+
+.section-head h2,
+.hero h1 {
+  color: var(--ink);
+  font-size: var(--text-xl);
+  line-height: 1.2;
+}
+
+.section-head p,
+.roles,
+.note {
+  color: var(--muted);
+  font-size: var(--text-sm);
+  line-height: 1.25;
+}
+
+.prose {
+  color: var(--text);
+}
+
+.prose a,
+.currently a {
+  color: var(--muted);
+  text-decoration: underline;
+  text-decoration-thickness: from-font;
+  text-underline-offset: 3px;
+  transition: color 0.2s;
+}
+
+.prose a:hover,
+.currently a:hover {
+  color: var(--ink);
+}
+
+/* A linked sentence moves to the next line whole instead of splitting across two lines. */
+.prose a {
+  display: inline-block;
+}
+
+/* ==========================================================================
+   Hero
+   ========================================================================== */
+
+.hero {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--space-5);
+  min-height: calc(100vh - var(--header-h));
+  min-height: calc(100svh - var(--header-h));
+  padding-block: 40px 96px;
+}
+
+@media (min-width: 1040px) {
+  .hero {
+    padding-block: 40px;
+  }
+}
+
+.hero__title {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.roles {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.roles__slash {
+  color: var(--faint);
+  font-size: 0.9375rem;
+}
+
+.cta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-3);
+}
+
+.note {
+  line-height: var(--leading);
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  height: 40px;
+  padding: 6px 20px;
+  border-radius: var(--pill);
+  background: var(--ink);
+  color: var(--on-ink);
+  font-size: var(--text-md);
+  line-height: 1.25;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.button .icon {
+  transition: transform 0.3s var(--ease);
+}
+
+.button:hover .icon,
+.button.is-hot .icon {
+  transform: translateX(4px);
+}
+
+/* "scale" rather than "transform", so the press effect still works while the magnet moves the button. */
+.button:active {
+  scale: 0.98;
+}
+
+/* ==========================================================================
+   Works: a pinned row of large cards that moves sideways as the page scrolls.
+   Without JavaScript (or with reduced motion) it is a plain sideways scroller.
+   ========================================================================== */
+
+.section--bleed {
+  width: 100%;
+
+  --card-gap: 8px;
+  /* Cards never grow taller than the screen: the 3:2 image plus its caption must fit under the header. */
+  --card-fit: calc((100vh - var(--header-h) - 12rem) * 1.5);
+  --card-w: min(82vw, var(--card-fit));
+  /* Space before the first card and after the last one. */
+  --rail-pad: var(--gutter);
+}
+
+@supports (height: 100svh) {
+  .section--bleed {
+    --card-fit: calc((100svh - var(--header-h) - 12rem) * 1.5);
+  }
+}
+
+@media (min-width: 640px) {
+  .section--bleed {
+    --card-w: min(100vw - 2 * var(--gutter), 960px, var(--card-fit));
+    --rail-pad: calc((100% - var(--card-w)) / 2);
+  }
+}
+
+/* Wide screens: leave room on both sides so the first card clears the section dial. */
+@media (min-width: 1040px) {
+  .section--bleed {
+    --card-w: min(100vw - 400px, 960px, var(--card-fit));
+  }
+}
+
+/* js/main.js sets --travel (extra scroll height) and --stick (where the row pins). */
+/* The extra height must be real content, not padding: a sticky element can only travel
+   inside its parent's content box, so padding here would leave it with no room to pin. */
+.works-track::after {
+  content: "";
+  display: block;
+  height: var(--travel, 0px);
+}
+
+.works-sticky {
+  position: sticky;
+  top: var(--stick, 0px);
+}
+
+.works-rail {
+  display: flex;
+  gap: var(--card-gap);
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.works-rail::-webkit-scrollbar {
+  display: none;
+}
+
+.works-rail:focus-visible {
+  outline-offset: -2px;
+}
+
+/* Spacers, so the first and last card can sit centred. */
+.works-rail::before,
+.works-rail::after {
+  content: "";
+  flex: 0 0 calc(var(--rail-pad) - var(--card-gap));
+}
+
+/* Snap card by card when the row is not being driven by page scroll. */
+html:not(.js) .works-rail {
+  scroll-snap-type: x mandatory;
+}
+
+html:not(.js) .work {
+  scroll-snap-align: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .works-rail {
+    scroll-snap-type: x mandatory;
+  }
+
+  .work {
+    scroll-snap-align: center;
+  }
+}
+
+/* Cards fade out before they slide under the section dial. */
+@media (min-width: 1040px) {
+  .works-rail {
+    -webkit-mask-image: linear-gradient(to right, transparent 96px, #000 184px);
+    mask-image: linear-gradient(to right, transparent 96px, #000 184px);
+  }
+}
+
+.work {
+  flex: 0 0 var(--card-w);
+  min-width: 0;
+}
+
+.work__frame {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 3 / 2;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  color: var(--muted);
+  font-size: var(--text-sm);
+}
+
+.work__frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.work__link {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+  /* Dragging the row with the mouse must not pick the link up as a draggable item. */
+  -webkit-user-drag: none;
+}
+
+/* The row clips anything outside it, so the focus ring is drawn inside the card. */
+.work__link:focus-visible {
+  outline-offset: -2px;
+  border-radius: var(--radius-lg);
+}
+
+/* Caption lines up with the page's text column, however wide the card is. */
+.work__body {
+  margin-top: var(--space-3);
+  padding-inline: max(0px, calc((var(--card-w) - var(--measure)) / 2));
+}
+
+.work__head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+.work__head h3 {
+  color: var(--ink);
+  font-size: var(--text-base);
+  line-height: 1.45;
+}
+
+.work__meta {
+  color: var(--muted);
+  font-size: var(--text-sm);
+  line-height: 1.45;
+}
+
+.work__head > .work__meta {
+  flex: none;
+  white-space: nowrap;
+}
+
+/* ==========================================================================
+   Playground
+   ========================================================================== */
+
+/* A gallery wider than the text column. Pictures keep their own shape and flow into
+   columns (one on small screens, two from 720px), so nothing is cropped. */
+.tiles {
+  --tiles-w: min(100vw - 2 * var(--gutter), var(--wide));
+  width: var(--tiles-w);
+  margin-left: calc(50% - var(--tiles-w) / 2);
+  column-count: 1;
+  column-gap: var(--space-3);
+}
+
+.tile {
+  margin-bottom: var(--space-3);
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  break-inside: avoid;
+}
+
+.tile img {
+  width: 100%;
+  height: auto;
+}
+
+@media (min-width: 720px) {
+  .tiles {
+    column-count: 2;
+  }
+}
+
+/* Wide screens: stay clear of the section dial on the left, as the project cards do. */
+@media (min-width: 1040px) {
+  .tiles {
+    --tiles-w: min(100vw - 400px, var(--wide));
+  }
+}
+
+/* "See all": the rest of the gallery sits in a <details>. Its summary is the button,
+   which goes away once it has been pressed. */
+.more {
+  margin-top: var(--space-5);
+}
+
+.more > summary {
+  display: flex;
+  width: -moz-fit-content;
+  width: fit-content;
+  margin-inline: auto;
+  list-style: none;
+  cursor: pointer;
+}
+
+.more > summary::-webkit-details-marker {
+  display: none;
+}
+
+.more[open] {
+  margin-top: 0;
+}
+
+.more[open] > summary {
+  display: none;
+}
+
+/* ==========================================================================
+   Contact
+   ========================================================================== */
+
+.contact {
+  margin-top: var(--space-5);
+}
+
+.contact__row {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-4);
+  padding-block: 14px;
+  border-top: 1px solid var(--line);
+}
+
+.contact__row:last-child {
+  border-bottom: 1px solid var(--line);
+}
+
+.contact dt {
+  flex: none;
+  width: 88px;
+  color: var(--muted);
+  font-size: var(--text-sm);
+}
+
+.contact dd {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-1) var(--space-3);
+  min-width: 0;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.contact a {
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: var(--tick);
+  text-decoration-thickness: from-font;
+  text-underline-offset: 4px;
+  transition: text-decoration-color 0.2s;
+}
+
+.contact a:hover {
+  text-decoration-color: currentColor;
+}
+
+.copy {
+  padding: 2px 10px;
+  border: 1px solid var(--line);
+  border-radius: var(--pill);
+  color: var(--muted);
+  font-size: var(--text-xs);
+  line-height: 1.5;
+  transition: color 0.2s, border-color 0.2s;
+}
+
+.copy:hover {
+  border-color: var(--muted);
+  color: var(--ink);
+}
+
+/* ==========================================================================
+   Page wipe (js/main.js). Opening a project: a panel rises over the page, shows
+   the project's name, and lifts off the new page. The panel's top and bottom
+   edges are arcs cut from two very large circles.
+   ========================================================================== */
+
+.wipe {
+  --wipe-cap: 8vw;
+  position: fixed;
+  inset: 0;
+  z-index: 990;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--wipe-bg);
+  color: var(--wipe-ink);
+  will-change: transform;
+}
+
+.wipe::before,
+.wipe::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  width: 1500vw;
+  height: 1500vw;
+  border-radius: 50%;
+  background-color: inherit;
+  pointer-events: none;
+  transform: translateX(-50%);
+}
+
+.wipe::before {
+  top: calc(-1 * var(--wipe-cap));
+  clip-path: inset(0 0 calc(100% - var(--wipe-cap)) 0);
+}
+
+.wipe::after {
+  bottom: calc(-1 * var(--wipe-cap));
+  clip-path: inset(calc(100% - var(--wipe-cap)) 0 0 0);
+}
+
+.wipe__title {
+  position: relative;
+  padding-inline: var(--space-4);
+  font-size: var(--text-lg);
+  line-height: 1.35;
+  text-align: center;
+  opacity: 0;
+}
+
+/* Set before first paint by the inline script in <head> when the visitor arrives through
+   the wipe: the page starts covered, then js/main.js puts the real panel in and lifts it. */
+html.wipe-boot,
+html.wipe-boot body {
+  background: var(--wipe-bg);
+}
+
+html.wipe-boot body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 989;
+  background: var(--wipe-bg);
+}
+
+/* ==========================================================================
+   Project page (bridge-crm.html): a cover that fills the screen, the facts
+   and introduction, then the pictures, one or two to a row.
+   ========================================================================== */
+
+/* Cover. Small screens: 70% of the screen, scrolling normally.
+   Wide screens: the whole screen, pinned for the first 20vh of scrolling while
+   js/main.js shrinks it to 95% (--hero-scale). */
+.project-hero {
+  --hero-vh: 70vh;
+  height: var(--hero-vh);
+}
+
+.project-hero__pin {
+  position: sticky;
+  top: 0;
+  height: var(--hero-vh);
+  padding: var(--space-2);
+}
+
+.project-hero__frame {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  transform: scale(var(--hero-scale, 1));
+  transform-origin: center;
+  will-change: transform;
+}
+
+.project-hero__frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+@supports (height: 100dvh) {
+  .project-hero {
+    --hero-vh: 70dvh;
+  }
+}
+
+@media (min-width: 720px) {
+  .project-hero {
+    --hero-vh: 100vh;
+    height: calc(var(--hero-vh) + 20vh);
+  }
+
+  @supports (height: 100dvh) {
+    .project-hero {
+      --hero-vh: 100dvh;
+    }
+  }
+}
+
+/* Facts beside the introduction. On small screens the introduction comes first. */
+.project__info {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  width: min(100% - 2 * var(--gutter), var(--project));
+  margin-inline: auto;
+  padding-block: var(--space-7) var(--space-6);
+}
+
+.project__main {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  min-width: 0;
+}
+
+.facts {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  order: 2;
+}
+
+.facts dt {
+  margin-bottom: var(--space-1);
+  color: var(--muted);
+  font-size: var(--text-xs);
+  line-height: 1.45;
+}
+
+.facts dd {
+  color: var(--ink);
+  font-size: var(--text-md);
+  line-height: 1.35;
+}
+
+.facts a {
+  text-decoration: underline;
+  text-decoration-thickness: from-font;
+  text-underline-offset: 3px;
+}
+
+.project__title {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.project__title h1 {
+  color: var(--ink);
+  font-size: var(--text-xl);
+  line-height: 1.2;
+}
+
+.project__title p {
+  color: var(--muted);
+  font-size: var(--text-sm);
+  line-height: 1.25;
+}
+
+.back {
+  align-self: flex-start;
+  padding-block: var(--space-2);
+  color: var(--muted);
+  font-size: var(--text-sm);
+  line-height: 1.25;
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.back:hover {
+  color: var(--ink);
+}
+
+/* The introduction uses the same body text as the landing page (.prose), a paragraph apart. */
+.project__text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+/* Big numbers with their label underneath (the markup keeps the label first). */
+.metrics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-5) var(--space-6);
+}
+
+.metrics div {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: var(--space-2);
+}
+
+.metrics dd {
+  color: var(--ink);
+  font-size: var(--text-2xl);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+
+.metrics dt {
+  color: var(--text);
+  font-size: var(--text-md);
+  line-height: 1.35;
+}
+
+@media (min-width: 720px) {
+  .project__info {
+    flex-direction: row;
+    gap: var(--space-7);
+    padding-block: var(--space-8) var(--space-7);
+  }
+
+  .facts {
+    flex: 0 0 240px;
+    order: 0;
+  }
+
+  .project__main {
+    flex: 1;
+  }
+
+  .metrics dd {
+    font-size: var(--text-3xl);
+  }
+}
+
+/* Pictures */
+.shots,
+.project__end {
+  width: min(100% - 2 * var(--gutter), var(--wide));
+  margin-inline: auto;
+}
+
+.shots {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-5) var(--space-3);
+  margin-top: var(--space-7);
+}
+
+/* The pair of photos that opens the pictures. */
+.shots--lead {
+  gap: var(--space-3);
+  margin-top: 0;
+}
+
+.shots h2 {
+  grid-column: 1 / -1;
+  color: var(--ink);
+  font-size: var(--text-base);
+  line-height: 1.45;
+}
+
+.shot {
+  margin: 0;
+}
+
+.shot img {
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+}
+
+.shot figcaption {
+  margin-top: var(--space-2);
+  color: var(--muted);
+  font-size: var(--text-sm);
+  line-height: 1.45;
+}
+
+/* Back to the list on one side, the next project on the other. */
+.project__end {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-5);
+  margin-top: var(--space-7);
+  padding-bottom: var(--space-7);
+}
+
+@media (min-width: 720px) {
+  .shots {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .shot--wide {
+    grid-column: 1 / -1;
+  }
+}
+
+/* Phone screens (piramun.html): several to a row, never shown larger than their own 344px.
+   The pictures are transparent cut-outs of a phone, so they get no border or backing. */
+.shots--phones {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-6) var(--space-4);
+}
+
+.shot--phone {
+  text-align: center;
+}
+
+.shot--phone img {
+  width: min(100%, 344px);
+  margin-inline: auto;
+  border: 0;
+  border-radius: 0;
+  background: none;
+}
+
+@media (min-width: 720px) {
+  .shots--phones {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1040px) {
+  .shots--phones {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}
+
+/* ==========================================================================
+   Footer
+   ========================================================================== */
+
+.site-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  width: min(100% - 2 * var(--gutter), var(--measure));
+  margin-inline: auto;
+  /* Bottom space clears the floating section pill on small screens. */
+  padding-block: var(--space-5) 96px;
+  color: var(--muted);
+  font-size: var(--text-sm);
+}
+
+.site-footer a {
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.site-footer a:hover {
+  color: var(--ink);
+}
+
+@media (min-width: 1040px) {
+  .site-footer {
+    padding-bottom: var(--space-6);
+  }
+}
+
+/* ==========================================================================
+   Motion (only when the visitor has not asked for reduced motion)
+   ========================================================================== */
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  /* Hero rises in on load. Pure CSS, so it also runs without JavaScript. */
+  .hero > * {
+    animation: rise 0.8s var(--ease) both;
+  }
+
+  .hero > :nth-child(2) {
+    animation-delay: 0.08s;
+  }
+
+  .hero > :nth-child(3) {
+    animation-delay: 0.16s;
+  }
+
+  .hero > :nth-child(4) {
+    animation-delay: 0.24s;
+  }
+
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+  }
+
+  /* Sections fade up as they scroll into view; hidden state applies only once JS is running. */
+  .js [data-reveal] {
+    opacity: 0;
+    transform: translateY(14px);
+    transition: opacity 0.7s var(--ease), transform 0.7s var(--ease);
+  }
+
+  .js [data-reveal].is-visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  .ruler__tick {
+    transition: transform 0.2s ease, background-color 0.2s ease;
+  }
+
+  .ruler a {
+    transition: color 0.3s ease-in, background-color 0.2s, transform 0.3s ease-in;
+  }
+
+  .work__frame img {
+    transition: scale 0.7s var(--ease);
+  }
+
+  .work:hover .work__frame img {
+    scale: 1.03;
+  }
+
+  a.magnet::after {
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .preview__card {
+    transition: opacity 0.2s, transform 0.2s;
+  }
+
+  .cursor {
+    transition: opacity 0.2s;
+  }
+
+  .site-header--float {
+    transition: transform 0.35s var(--ease-header);
+  }
+
+  .cursor__dot {
+    transition: width 0.26s var(--ease), height 0.26s var(--ease), background-color 0.2s, transform 0.2s var(--ease);
+  }
+
+  .cursor.has-label .cursor__label {
+    transition: opacity 0.2s 0.1s;
+  }
+
+  /* Added by JS only while the theme is switching, so first paint does not animate. */
+  .theme-switching,
+  .theme-switching * {
+    transition: background-color 0.3s, color 0.3s, border-color 0.3s !important;
+  }
+}

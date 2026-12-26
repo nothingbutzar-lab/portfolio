@@ -1,1 +1,9 @@
 .claude/settings.local.json
+.DS_Store
+# Source images for the project mockups: originals, duplicates and reference pictures.
+# The site uses the converted copies in assets/works/.
+assets/bridge crm mockups/
+assets/bridge erp mockups/
+assets/piramun mockups/
+# Playground originals: the site uses the .webp copies beside them.
+assets/playground/*.png

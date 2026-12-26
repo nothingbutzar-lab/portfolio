@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en" class="no-dial">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bridge ERP · Zahra Mohammadi</title>
+  <meta name="description" content="Bridge ERP is a platform of 16 integrated apps, with 53 active tenants running their daily operations on it. Product design by Zahra Mohammadi.">
+  <meta name="theme-color" content="#e7e5e1">
+
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Bridge ERP · Zahra Mohammadi">
+  <meta property="og:description" content="An ERP of 16 integrated apps. Product design by Zahra Mohammadi.">
+  <meta property="og:url" content="https://nothingbutzar-lab.github.io/portfolio/bridge-erp.html">
+  <meta property="og:image" content="https://nothingbutzar-lab.github.io/portfolio/assets/works/bridge-erp/share.jpg">
+
+  <link rel="preload" href="assets/fonts/inter-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
+  <!--
+    Inline on purpose: this has to run before the first paint, which a deferred file cannot do.
+    It applies the saved theme, and when the visitor arrives through the page wipe (see js/main.js)
+    it starts the page covered, so the new page does not flash before the panel lifts.
+  -->
+  <script>
+    (function () {
+      var root = document.documentElement;
+      try {
+        var theme = localStorage.getItem('theme');
+        if (theme === 'dark' || theme === 'light') root.dataset.theme = theme;
+      } catch (e) { /* storage blocked */ }
+      try {
+        var arriving = sessionStorage.getItem('wipe') === '1';
+        sessionStorage.removeItem('wipe');
+        var nav = performance.getEntriesByType('navigation')[0];
+        var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (arriving && !still && (!nav || nav.type === 'navigate')) {
+          window.__wipeIn = true;
+          root.classList.add('wipe-boot');
+          // Safety net: never leave the page covered if js/main.js fails to load.
+          setTimeout(function () { root.classList.remove('wipe-boot'); }, 4000);
+        }
+      } catch (e) { /* storage blocked */ }
+    })();
+  </script>
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- On this page the header floats over the cover picture and slides away while scrolling down. -->
+  <header class="site-header site-header--float">
+    <a class="logo" href="index.html" aria-label="Zahra Mohammadi, home" data-wipe>Zahra Mohammadi</a>
+
+    <div class="header-actions">
+      <a class="action action--strong" href="assets/zahra-mohammadi-resume.pdf" download>
+        <img class="icon" src="assets/icons/arrow-down-to-bracket.svg" alt="" width="12" height="12">
+        <span><span class="action__extra">Download </span>Resume</span>
+      </a>
+      <!-- The two toggles need JavaScript, so they stay hidden until js/main.js enables them. -->
+      <button class="action action--sound" id="sound-toggle" type="button" aria-label="Sound" aria-pressed="true" hidden>Sound on</button>
+      <button class="action" id="theme-toggle" type="button" hidden>
+        <img class="icon" src="assets/icons/moon.svg" alt="" width="12" height="12">
+        <span data-label>Dark</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <article class="project">
+      <!-- Cover: fills the screen, stays pinned for a moment and shrinks slightly as the page scrolls (js/main.js). -->
+      <div class="project-hero" data-project-hero>
+        <div class="project-hero__pin">
+          <div class="project-hero__frame">
+            <img src="assets/works/bridge-erp/app-icon-phone-960.webp" srcset="assets/works/bridge-erp/app-icon-phone-960.webp 960w, assets/works/bridge-erp/app-icon-phone-1920.webp 1920w, assets/works/bridge-erp/app-icon-phone-2496.webp 2496w" sizes="100vw" alt="The Bridge app icon on a phone’s home screen, photographed against a dark background" width="2496" height="1664" fetchpriority="high" decoding="async">
+          </div>
+        </div>
+      </div>
+
+      <div class="project__info">
+        <dl class="facts">
+          <div>
+            <dt>Role</dt>
+            <dd>Product designer</dd>
+          </div>
+          <div>
+            <dt>Timeline</dt>
+            <dd>2026 – Present</dd>
+          </div>
+          <div>
+            <dt>Company</dt>
+            <dd><a href="https://ibcbridge.info/" target="_blank" rel="noopener">Bridge ↗</a></dd>
+          </div>
+        </dl>
+
+        <div class="project__main">
+          <header class="project__title">
+            <a class="back" href="index.html#works" data-wipe>← All works</a>
+            <h1>Bridge ERP</h1>
+            <p>An ERP of 16 integrated apps</p>
+          </header>
+
+          <!-- Facts here come from the résumé. TODO: add the story of the project (problem, process, outcome). -->
+          <div class="prose project__text">
+            <p>At Bridge I work as a product designer on the ERP: 16 integrated apps that include Accounting, HR, Production, Inventory, Procurement, Maintenance, Project Management and an AI Assistant. Teams run their whole operation on it, so much of the work is designing and reworking the flows they depend on, such as KPI and OKR management, AI-first reporting, multi-step workflows and access control.</p>
+            <p>I find where people get stuck through user interviews and Microsoft Clarity analytics, then turn dense operational tasks into clearer, more reliable workflows.</p>
+            <p>I also build the base components for the design system and the Generative UI, and I work closely with developers, using AI-assisted frontend coding to check edge cases and speed up handoff.</p>
+          </div>
+
+          <!-- The numbers count up when they scroll into view. data-count is the final value. -->
+          <dl class="metrics">
+            <div>
+              <dt>Active tenants</dt>
+              <dd data-count="53">53</dd>
+            </div>
+            <div>
+              <dt>Integrated apps</dt>
+              <dd data-count="16">16</dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+
+      <section class="shots" aria-labelledby="shots-workspace" data-reveal>
+        <h2 id="shots-workspace">Workspace</h2>
+        <figure class="shot shot--wide">
+          <img src="assets/works/bridge-erp/workspace-720.webp" srcset="assets/works/bridge-erp/workspace-720.webp 720w, assets/works/bridge-erp/workspace-1440.webp 1440w" sizes="(min-width: 1360px) 1200px, 92vw" alt="The Bridge workspace on a desktop and a phone: a greeting, a prompt box and a grid of app icons" width="1440" height="1024" loading="lazy" decoding="async">
+          <figcaption>Workspace, desktop and mobile</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="assets/works/bridge-erp/profile-settings-720.webp" srcset="assets/works/bridge-erp/profile-settings-720.webp 720w, assets/works/bridge-erp/profile-settings-1440.webp 1440w" sizes="(min-width: 1360px) 594px, (min-width: 720px) 46vw, 92vw" alt="Profile settings in a desktop dialog, beside the account menu on a phone" width="1440" height="1024" loading="lazy" decoding="async">
+          <figcaption>Profile settings, desktop and mobile</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="assets/works/bridge-erp/automation-messaging-720.webp" srcset="assets/works/bridge-erp/automation-messaging-720.webp 720w, assets/works/bridge-erp/automation-messaging-1440.webp 1440w" sizes="(min-width: 1360px) 594px, (min-width: 720px) 46vw, 92vw" alt="A process builder with a flow diagram and a list of steps, beside a panel listing past runs" width="1440" height="1024" loading="lazy" decoding="async">
+          <figcaption>Automation and messaging</figcaption>
+        </figure>
+      </section>
+
+      <section class="shots" aria-labelledby="shots-customers" data-reveal>
+        <h2 id="shots-customers">Customers</h2>
+        <figure class="shot">
+          <img src="assets/works/bridge-erp/customer-segments-720.webp" srcset="assets/works/bridge-erp/customer-segments-720.webp 720w, assets/works/bridge-erp/customer-segments-1440.webp 1440w" sizes="(min-width: 1360px) 594px, (min-width: 720px) 46vw, 92vw" alt="Customer segments listed beside summary figures, a colour-coded grid and a table of customers" width="1440" height="1024" loading="lazy" decoding="async">
+          <figcaption>Customer segments and overview</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="assets/works/bridge-erp/customer-table-activity-720.webp" srcset="assets/works/bridge-erp/customer-table-activity-720.webp 720w, assets/works/bridge-erp/customer-table-activity-1440.webp 1440w" sizes="(min-width: 1360px) 594px, (min-width: 720px) 46vw, 92vw" alt="A table of customers behind one customer’s profile and activity history" width="1440" height="1024" loading="lazy" decoding="async">
+          <figcaption>Customer table and activity history</figcaption>
+        </figure>
+      </section>
+
+      <section class="shots" aria-labelledby="shots-tasks-and-projects" data-reveal>
+        <h2 id="shots-tasks-and-projects">Tasks and projects</h2>
+        <figure class="shot">
+          <img src="assets/works/bridge-erp/tasks-project-planning-720.webp" srcset="assets/works/bridge-erp/tasks-project-planning-720.webp 720w, assets/works/bridge-erp/tasks-project-planning-1440.webp 1440w" sizes="(min-width: 1360px) 594px, (min-width: 720px) 46vw, 92vw" alt="A project timeline on a desktop with a task board in front of it, and the task list on a phone" width="1440" height="1024" loading="lazy" decoding="async">
+          <figcaption>Tasks and project planning</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="assets/works/bridge-erp/task-list-timeline-720.webp" srcset="assets/works/bridge-erp/task-list-timeline-720.webp 720w, assets/works/bridge-erp/task-list-timeline-1440.webp 1440w" sizes="(min-width: 1360px) 594px, (min-width: 720px) 46vw, 92vw" alt="A task list behind a monthly project timeline" width="1440" height="1024" loading="lazy" decoding="async">
+          <figcaption>Task list and monthly project timeline</figcaption>
+        </figure>
+      </section>
+
+      <section class="shots" aria-labelledby="shots-inventory-purchasing-and-maintenance" data-reveal>
+        <h2 id="shots-inventory-purchasing-and-maintenance">Inventory, purchasing and maintenance</h2>
+        <figure class="shot">
+          <img src="assets/works/bridge-erp/inventory-production-720.webp" srcset="assets/works/bridge-erp/inventory-production-720.webp 720w, assets/works/bridge-erp/inventory-production-1440.webp 1440w" sizes="(min-width: 1360px) 594px, (min-width: 720px) 46vw, 92vw" alt="The inventory ledger behind a production board of work-order cards" width="1440" height="1024" loading="lazy" decoding="async">
+          <figcaption>Inventory and production</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="assets/works/bridge-erp/inventory-ledger-720.webp" srcset="assets/works/bridge-erp/inventory-ledger-720.webp 720w, assets/works/bridge-erp/inventory-ledger-1440.webp 1440w" sizes="(min-width: 1360px) 594px, (min-width: 720px) 46vw, 92vw" alt="The inventory ledger behind a table of warehouse documents" width="1440" height="1024" loading="lazy" decoding="async">
+          <figcaption>Inventory ledger and warehouse documents</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="assets/works/bridge-erp/purchase-requests-720.webp" srcset="assets/works/bridge-erp/purchase-requests-720.webp 720w, assets/works/bridge-erp/purchase-requests-1440.webp 1440w" sizes="(min-width: 1360px) 594px, (min-width: 720px) 46vw, 92vw" alt="A table of purchase requests behind a table of draft purchases" width="1440" height="1024" loading="lazy" decoding="async">
+          <figcaption>Purchase requests and draft purchases</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="assets/works/bridge-erp/repair-plans-720.webp" srcset="assets/works/bridge-erp/repair-plans-720.webp 720w, assets/works/bridge-erp/repair-plans-1440.webp 1440w" sizes="(min-width: 1360px) 594px, (min-width: 720px) 46vw, 92vw" alt="A table of repair plans with a dialog for a new maintenance plan in front of it" width="1440" height="1024" loading="lazy" decoding="async">
+          <figcaption>Repair plans and inspection tasks</figcaption>
+        </figure>
+      </section>
+
+      <section class="shots" aria-labelledby="shots-reports-kpis-and-ai" data-reveal>
+        <h2 id="shots-reports-kpis-and-ai">Reports, KPIs and AI</h2>
+        <figure class="shot">
+          <img src="assets/works/bridge-erp/reporting-kpis-ai-720.webp" srcset="assets/works/bridge-erp/reporting-kpis-ai-720.webp 720w, assets/works/bridge-erp/reporting-kpis-ai-1440.webp 1440w" sizes="(min-width: 1360px) 594px, (min-width: 720px) 46vw, 92vw" alt="A KPI screen with a trend chart, behind the assistant answering a question with a bar chart" width="1440" height="1024" loading="lazy" decoding="async">
+          <figcaption>Reporting, KPIs and AI</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="assets/works/bridge-erp/kpi-dashboard-720.webp" srcset="assets/works/bridge-erp/kpi-dashboard-720.webp 720w, assets/works/bridge-erp/kpi-dashboard-1440.webp 1440w" sizes="(min-width: 1360px) 594px, (min-width: 720px) 46vw, 92vw" alt="The KPI dashboard: a trend chart, a list of indicators, and the assistant’s suggestions in a side panel" width="1440" height="1024" loading="lazy" decoding="async">
+          <figcaption>KPI dashboard</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="assets/works/bridge-erp/report-builder-720.webp" srcset="assets/works/bridge-erp/report-builder-720.webp 720w, assets/works/bridge-erp/report-builder-1440.webp 1440w" sizes="(min-width: 1360px) 594px, (min-width: 720px) 46vw, 92vw" alt="The report builder in two steps: choosing a business area, then a topic from a grid of cards" width="1440" height="1024" loading="lazy" decoding="async">
+          <figcaption>Report builder, business area and topic</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="assets/works/bridge-erp/ai-assistant-720.webp" srcset="assets/works/bridge-erp/ai-assistant-720.webp 720w, assets/works/bridge-erp/ai-assistant-1440.webp 1440w" sizes="(min-width: 1360px) 594px, (min-width: 720px) 46vw, 92vw" alt="The AI assistant in chat mode and in voice mode" width="1440" height="1024" loading="lazy" decoding="async">
+          <figcaption>AI assistant, chat and voice</figcaption>
+        </figure>
+      </section>
+
+      <p class="project__end">
+        <a class="back" href="index.html#works" data-wipe>← All works</a>
+        <a class="back" href="piramun.html" data-wipe="Piramun">Next: Piramun →</a>
+      </p>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <p>© 2026 Zahra Mohammadi</p>
+    <a href="#main">Back to top ↑</a>
+  </footer>
+</body>
+</html>

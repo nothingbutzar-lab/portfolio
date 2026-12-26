@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en" class="no-dial">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Piramun · Zahra Mohammadi</title>
+  <meta name="description" content="Piramun is a 3D virtual room tour platform for real estate agencies and individuals. Co-founded and designed by Zahra Mohammadi.">
+  <meta name="theme-color" content="#e7e5e1">
+
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Piramun · Zahra Mohammadi">
+  <meta property="og:description" content="3D virtual room tours for real estate. Co-founded and designed by Zahra Mohammadi.">
+  <meta property="og:url" content="https://nothingbutzar-lab.github.io/portfolio/piramun.html">
+  <meta property="og:image" content="https://nothingbutzar-lab.github.io/portfolio/assets/works/piramun/share.jpg">
+
+  <link rel="preload" href="assets/fonts/inter-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
+  <!--
+    Inline on purpose: this has to run before the first paint, which a deferred file cannot do.
+    It applies the saved theme, and when the visitor arrives through the page wipe (see js/main.js)
+    it starts the page covered, so the new page does not flash before the panel lifts.
+  -->
+  <script>
+    (function () {
+      var root = document.documentElement;
+      try {
+        var theme = localStorage.getItem('theme');
+        if (theme === 'dark' || theme === 'light') root.dataset.theme = theme;
+      } catch (e) { /* storage blocked */ }
+      try {
+        var arriving = sessionStorage.getItem('wipe') === '1';
+        sessionStorage.removeItem('wipe');
+        var nav = performance.getEntriesByType('navigation')[0];
+        var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (arriving && !still && (!nav || nav.type === 'navigate')) {
+          window.__wipeIn = true;
+          root.classList.add('wipe-boot');
+          // Safety net: never leave the page covered if js/main.js fails to load.
+          setTimeout(function () { root.classList.remove('wipe-boot'); }, 4000);
+        }
+      } catch (e) { /* storage blocked */ }
+    })();
+  </script>
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- On this page the header floats over the cover picture and slides away while scrolling down. -->
+  <header class="site-header site-header--float">
+    <a class="logo" href="index.html" aria-label="Zahra Mohammadi, home" data-wipe>Zahra Mohammadi</a>
+
+    <div class="header-actions">
+      <a class="action action--strong" href="assets/zahra-mohammadi-resume.pdf" download>
+        <img class="icon" src="assets/icons/arrow-down-to-bracket.svg" alt="" width="12" height="12">
+        <span><span class="action__extra">Download </span>Resume</span>
+      </a>
+      <!-- The two toggles need JavaScript, so they stay hidden until js/main.js enables them. -->
+      <button class="action action--sound" id="sound-toggle" type="button" aria-label="Sound" aria-pressed="true" hidden>Sound on</button>
+      <button class="action" id="theme-toggle" type="button" hidden>
+        <img class="icon" src="assets/icons/moon.svg" alt="" width="12" height="12">
+        <span data-label>Dark</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <article class="project">
+      <!-- Cover: fills the screen, stays pinned for a moment and shrinks slightly as the page scrolls (js/main.js). -->
+      <div class="project-hero" data-project-hero>
+        <div class="project-hero__pin">
+          <div class="project-hero__frame">
+            <img src="assets/works/piramun/room-name-phone-960.webp" srcset="assets/works/piramun/room-name-phone-960.webp 960w, assets/works/piramun/room-name-phone-1920.webp 1920w, assets/works/piramun/room-name-phone-2496.webp 2496w" sizes="100vw" alt="The Piramun app on a phone, asking what the room is called, in front of a living room with a mustard sofa" width="2496" height="1664" fetchpriority="high" decoding="async">
+          </div>
+        </div>
+      </div>
+
+      <div class="project__info">
+        <dl class="facts">
+          <div>
+            <dt>Role</dt>
+            <dd>Co-founder and product designer</dd>
+          </div>
+          <div>
+            <dt>Timeline</dt>
+            <dd>2026 – Present</dd>
+          </div>
+        </dl>
+
+        <div class="project__main">
+          <header class="project__title">
+            <a class="back" href="index.html#works" data-wipe>← All works</a>
+            <h1>Piramun</h1>
+            <p>3D virtual room tours for real estate</p>
+          </header>
+
+          <!-- Facts here come from the résumé. TODO: add the story of the project (problem, process, outcome). -->
+          <div class="prose project__text">
+            <p>I co-founded Piramun and I am its only designer, leading the product from end to end: brand identity, UX and UI, and pricing. I also built the whole frontend with Claude, working closely with backend engineering.</p>
+          </div>
+        </div>
+      </div>
+
+      <section class="shots shots--phones" aria-labelledby="shots-the-app-screen-by-screen" data-reveal>
+        <h2 id="shots-the-app-screen-by-screen">The app, screen by screen</h2>
+        <figure class="shot shot--phone">
+          <img src="assets/works/piramun/my-tours-empty.webp" alt="The empty My tours screen, with an illustration of a room and a button to make a new tour" width="344" height="771" loading="lazy" decoding="async">
+          <figcaption>My tours, before the first tour</figcaption>
+        </figure>
+        <figure class="shot shot--phone">
+          <img src="assets/works/piramun/name-room.webp" alt="The camera view of a living room with a sheet asking what the room is called and a button to start shooting" width="344" height="771" loading="lazy" decoding="async">
+          <figcaption>Naming the room</figcaption>
+        </figure>
+        <figure class="shot shot--phone">
+          <img src="assets/works/piramun/capture-aim.webp" alt="The camera view with a circle to place on a white dot, and a counter at photo 0 of 52" width="344" height="771" loading="lazy" decoding="async">
+          <figcaption>Lining up a shot</figcaption>
+        </figure>
+        <figure class="shot shot--phone">
+          <img src="assets/works/piramun/capture-hold.webp" alt="The camera view asking to hold still while the circle fills, at photo 2 of 52" width="344" height="771" loading="lazy" decoding="async">
+          <figcaption>Holding still for a shot</figcaption>
+        </figure>
+        <figure class="shot shot--phone">
+          <img src="assets/works/piramun/rooms-sheet.webp" alt="A sheet listing two finished rooms, with buttons for a new room and the next step" width="344" height="771" loading="lazy" decoding="async">
+          <figcaption>Rooms in the tour so far</figcaption>
+        </figure>
+        <figure class="shot shot--phone">
+          <img src="assets/works/piramun/sign-in.webp" alt="A sheet asking for a mobile number to sign in or sign up" width="344" height="771" loading="lazy" decoding="async">
+          <figcaption>Sign in or sign up</figcaption>
+        </figure>
+        <figure class="shot shot--phone">
+          <img src="assets/works/piramun/room-saved.webp" alt="A sheet confirming the hallway was saved while its 360° image is built, with buttons to shoot the next room or finish the tour" width="344" height="771" loading="lazy" decoding="async">
+          <figcaption>A room is saved</figcaption>
+        </figure>
+        <figure class="shot shot--phone">
+          <img src="assets/works/piramun/rooms-reorder.webp" alt="A sheet listing three rooms that can be reordered, one still being built, with buttons for a new room and to publish the tour" width="344" height="771" loading="lazy" decoding="async">
+          <figcaption>Ordering the rooms</figcaption>
+        </figure>
+        <figure class="shot shot--phone">
+          <img src="assets/works/piramun/measure.webp" alt="A 360° view of a room with a line marked 8 metres and a sheet asking where to measure from" width="344" height="771" loading="lazy" decoding="async">
+          <figcaption>Measuring a distance</figcaption>
+        </figure>
+        <figure class="shot shot--phone">
+          <img src="assets/works/piramun/next-door.webp" alt="A 360° view with a marker and a sheet asking where the door to the next room is" width="344" height="771" loading="lazy" decoding="async">
+          <figcaption>Marking the way to the next room</figcaption>
+        </figure>
+        <figure class="shot shot--phone">
+          <img src="assets/works/piramun/rooms-connected.webp" alt="A 360° view with an arrow to the hallway and a sheet confirming the connection and offering to add the way back" width="344" height="771" loading="lazy" decoding="async">
+          <figcaption>Rooms connected</figcaption>
+        </figure>
+        <figure class="shot shot--phone">
+          <img src="assets/works/piramun/tour-draft.webp" alt="The page of a tour in draft, with its panorama, the next step and its list of rooms, and a button to publish" width="344" height="771" loading="lazy" decoding="async">
+          <figcaption>Tour page, draft</figcaption>
+        </figure>
+        <figure class="shot shot--phone">
+          <img src="assets/works/piramun/tour-published.webp" alt="The page of a published tour, with its link, the days left, its list of rooms, and buttons to send the link or view the tour" width="344" height="771" loading="lazy" decoding="async">
+          <figcaption>Tour page, published</figcaption>
+        </figure>
+        <figure class="shot shot--phone">
+          <img src="assets/works/piramun/viewer-note.webp" alt="The tour viewer showing a living room with a note on a window and thumbnails of the rooms" width="344" height="771" loading="lazy" decoding="async">
+          <figcaption>Viewing a tour, with a note</figcaption>
+        </figure>
+        <figure class="shot shot--phone">
+          <img src="assets/works/piramun/viewer-arrow.webp" alt="The tour viewer with an arrow leading to the next room and thumbnails of the rooms" width="344" height="771" loading="lazy" decoding="async">
+          <figcaption>Viewing a tour, moving between rooms</figcaption>
+        </figure>
+      </section>
+
+      <p class="project__end">
+        <a class="back" href="index.html#works" data-wipe>← All works</a>
+        <a class="back" href="bridge-crm.html" data-wipe="Bridge CRM">Next: Bridge CRM →</a>
+      </p>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <p>© 2026 Zahra Mohammadi</p>
+    <a href="#main">Back to top ↑</a>
+  </footer>
+</body>
+</html>

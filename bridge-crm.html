@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en" class="no-dial">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bridge CRM · Zahra Mohammadi</title>
+  <meta name="description" content="Bridge CRM is a B2B CRM used by 250 businesses. Product design by Zahra Mohammadi: customers, sales journeys, deals, reports, inventory and accounting.">
+  <meta name="theme-color" content="#e7e5e1">
+
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Bridge CRM · Zahra Mohammadi">
+  <meta property="og:description" content="A B2B CRM used by 250 businesses. Product design by Zahra Mohammadi.">
+  <meta property="og:url" content="https://nothingbutzar-lab.github.io/portfolio/bridge-crm.html">
+  <meta property="og:image" content="https://nothingbutzar-lab.github.io/portfolio/assets/works/bridge-crm/share.jpg">
+
+  <link rel="preload" href="assets/fonts/inter-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
+  <!--
+    Inline on purpose: this has to run before the first paint, which a deferred file cannot do.
+    It applies the saved theme, and when the visitor arrives through the page wipe (see js/main.js)
+    it starts the page covered, so the new page does not flash before the panel lifts.
+  -->
+  <script>
+    (function () {
+      var root = document.documentElement;
+      try {
+        var theme = localStorage.getItem('theme');
+        if (theme === 'dark' || theme === 'light') root.dataset.theme = theme;
+      } catch (e) { /* storage blocked */ }
+      try {
+        var arriving = sessionStorage.getItem('wipe') === '1';
+        sessionStorage.removeItem('wipe');
+        var nav = performance.getEntriesByType('navigation')[0];
+        var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (arriving && !still && (!nav || nav.type === 'navigate')) {
+          window.__wipeIn = true;
+          root.classList.add('wipe-boot');
+          // Safety net: never leave the page covered if js/main.js fails to load.
+          setTimeout(function () { root.classList.remove('wipe-boot'); }, 4000);
+        }
+      } catch (e) { /* storage blocked */ }
+    })();
+  </script>
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- On this page the header floats over the cover picture and slides away while scrolling down. -->
+  <header class="site-header site-header--float">
+    <a class="logo" href="index.html" aria-label="Zahra Mohammadi, home" data-wipe>Zahra Mohammadi</a>
+
+    <div class="header-actions">
+      <a class="action action--strong" href="assets/zahra-mohammadi-resume.pdf" download>
+        <img class="icon" src="assets/icons/arrow-down-to-bracket.svg" alt="" width="12" height="12">
+        <span><span class="action__extra">Download </span>Resume</span>
+      </a>
+      <!-- The two toggles need JavaScript, so they stay hidden until js/main.js enables them. -->
+      <button class="action action--sound" id="sound-toggle" type="button" aria-label="Sound" aria-pressed="true" hidden>Sound on</button>
+      <button class="action" id="theme-toggle" type="button" hidden>
+        <img class="icon" src="assets/icons/moon.svg" alt="" width="12" height="12">
+        <span data-label>Dark</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <article class="project">
+      <!-- Cover: fills the screen, stays pinned for a moment and shrinks slightly as the page scrolls (js/main.js). -->
+      <div class="project-hero" data-project-hero>
+        <div class="project-hero__pin">
+          <div class="project-hero__frame">
+            <img src="assets/works/bridge-crm/landing-monitor-960.webp" srcset="assets/works/bridge-crm/landing-monitor-960.webp 960w, assets/works/bridge-crm/landing-monitor-1920.webp 1920w, assets/works/bridge-crm/landing-monitor-2304.webp 2304w" sizes="100vw" alt="The Bridge landing page on a desktop monitor" width="2304" height="1536" fetchpriority="high" decoding="async">
+          </div>
+        </div>
+      </div>
+
+      <div class="project__info">
+        <dl class="facts">
+          <div>
+            <dt>Role</dt>
+            <dd>Product designer</dd>
+          </div>
+          <div>
+            <dt>Timeline</dt>
+            <dd>2026 – Present</dd>
+          </div>
+          <div>
+            <dt>Company</dt>
+            <dd><a href="https://ibcbridge.info/" target="_blank" rel="noopener">Bridge ↗</a></dd>
+          </div>
+        </dl>
+
+        <div class="project__main">
+          <header class="project__title">
+            <a class="back" href="index.html#works" data-wipe>← All works</a>
+            <h1>Bridge CRM</h1>
+            <p>A B2B CRM used by 250 businesses</p>
+          </header>
+
+          <!-- Facts here come from the résumé. TODO: add the story of the project (problem, process, outcome). -->
+          <div class="prose project__text">
+            <p>At Bridge I work as a product designer on the CRM. Much of the work is designing and reworking the complex flows that teams rely on all day: AI-first reporting, multi-step workflows, omnichannel activity feeds and access control.</p>
+            <p>I find where people get stuck through user interviews and Microsoft Clarity analytics, then turn dense operational tasks into clearer, more reliable workflows.</p>
+            <p>I also build the base components for the design system and the Generative UI, and I work closely with developers, using AI-assisted frontend coding to check edge cases and speed up handoff.</p>
+          </div>
+
+          <!-- The numbers count up when they scroll into view. data-count is the final value. -->
+          <dl class="metrics">
+            <div>
+              <dt>Active businesses</dt>
+              <dd data-count="250">250</dd>
+            </div>
+            <div>
+              <dt>Users</dt>
+              <dd data-count="1500" data-suffix="+">1,500+</dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+
+      <div class="shots shots--lead" data-reveal>
+        <figure class="shot">
+          <img src="assets/works/bridge-crm/app-icon-phone-960.webp" srcset="assets/works/bridge-crm/app-icon-phone-960.webp 960w, assets/works/bridge-crm/app-icon-phone-1920.webp 1920w" sizes="(min-width: 1360px) 594px, (min-width: 720px) 46vw, 92vw" alt="The Bridge app icon on a phone’s home screen" width="1920" height="1280" loading="lazy" decoding="async">
+        </figure>
+        <figure class="shot">
+          <img src="assets/works/bridge-crm/calendar-popover-960.webp" srcset="assets/works/bridge-crm/calendar-popover-960.webp 960w, assets/works/bridge-crm/calendar-popover-1920.webp 1920w" sizes="(min-width: 1360px) 594px, (min-width: 720px) 46vw, 92vw" alt="A calendar popover listing the day’s reminders" width="1920" height="1280" loading="lazy" decoding="async">
+        </figure>
+      </div>
+
+      <section class="shots" aria-labelledby="shots-customers" data-reveal>
+        <h2 id="shots-customers">Customers</h2>
+        <figure class="shot shot--wide">
+          <img src="assets/works/bridge-crm/customers-overview-1200.webp" srcset="assets/works/bridge-crm/customers-overview-1200.webp 1200w, assets/works/bridge-crm/customers-overview-2400.webp 2400w" sizes="(min-width: 1360px) 1200px, 92vw" alt="The customers overview: summary figures above a table of recent calls" width="2400" height="1707" loading="lazy" decoding="async">
+          <figcaption>Customers overview</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="assets/works/bridge-crm/customer-activity-feed-1200.webp" srcset="assets/works/bridge-crm/customer-activity-feed-1200.webp 1200w, assets/works/bridge-crm/customer-activity-feed-2400.webp 2400w" sizes="(min-width: 1360px) 594px, (min-width: 720px) 46vw, 92vw" alt="A customer profile with the customer list on one side, the activity feed in the middle and customer details on the other side" width="2400" height="1707" loading="lazy" decoding="async">
+          <figcaption>Customer profile, activity feed</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="assets/works/bridge-crm/customer-assistant-1200.webp" srcset="assets/works/bridge-crm/customer-assistant-1200.webp 1200w, assets/works/bridge-crm/customer-assistant-2400.webp 2400w" sizes="(min-width: 1360px) 594px, (min-width: 720px) 46vw, 92vw" alt="A customer profile with the assistant panel open over the activity feed" width="2400" height="1707" loading="lazy" decoding="async">
+          <figcaption>Customer profile with the assistant open</figcaption>
+        </figure>
+      </section>
+
+      <section class="shots" aria-labelledby="shots-sales-journey" data-reveal>
+        <h2 id="shots-sales-journey">Sales journey</h2>
+        <figure class="shot shot--wide">
+          <img src="assets/works/bridge-crm/sales-journey-1200.webp" srcset="assets/works/bridge-crm/sales-journey-1200.webp 1200w, assets/works/bridge-crm/sales-journey-2400.webp 2400w" sizes="(min-width: 1360px) 1200px, 92vw" alt="A customer’s sales journey drawn as a rising path of steps, with a list of sales processes beside it" width="2400" height="1707" loading="lazy" decoding="async">
+          <figcaption>Sales journey</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="assets/works/bridge-crm/sales-journey-first-step-1200.webp" srcset="assets/works/bridge-crm/sales-journey-first-step-1200.webp 1200w, assets/works/bridge-crm/sales-journey-first-step-2400.webp 2400w" sizes="(min-width: 1360px) 594px, (min-width: 720px) 46vw, 92vw" alt="The sales journey view of a customer profile at its first step" width="2400" height="1707" loading="lazy" decoding="async">
+          <figcaption>Sales journey, first step</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="assets/works/bridge-crm/sales-journey-submitting-deal-1200.webp" srcset="assets/works/bridge-crm/sales-journey-submitting-deal-1200.webp 1200w, assets/works/bridge-crm/sales-journey-submitting-deal-2400.webp 2400w" sizes="(min-width: 1360px) 594px, (min-width: 720px) 46vw, 92vw" alt="The new deal dialog opened from a sales journey, with products on one side and a pro forma invoice on the other" width="2400" height="1707" loading="lazy" decoding="async">
+          <figcaption>Sales journey, submitting a deal</figcaption>
+        </figure>
+      </section>
+
+      <section class="shots" aria-labelledby="shots-deals" data-reveal>
+        <h2 id="shots-deals">Deals</h2>
+        <figure class="shot">
+          <img src="assets/works/bridge-crm/deal-new-1200.webp" srcset="assets/works/bridge-crm/deal-new-1200.webp 1200w, assets/works/bridge-crm/deal-new-2400.webp 2400w" sizes="(min-width: 1360px) 594px, (min-width: 720px) 46vw, 92vw" alt="The new deal dialog with a product list and an invoice summary" width="2400" height="1707" loading="lazy" decoding="async">
+          <figcaption>Adding a new deal</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="assets/works/bridge-crm/deal-product-variants-1200.webp" srcset="assets/works/bridge-crm/deal-product-variants-1200.webp 1200w, assets/works/bridge-crm/deal-product-variants-2400.webp 2400w" sizes="(min-width: 1360px) 594px, (min-width: 720px) 46vw, 92vw" alt="The new product dialog at the variants step, in its empty state" width="2400" height="1707" loading="lazy" decoding="async">
+          <figcaption>Adding a product, variants</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="assets/works/bridge-crm/deal-product-pricing-1200.webp" srcset="assets/works/bridge-crm/deal-product-pricing-1200.webp 1200w, assets/works/bridge-crm/deal-product-pricing-2400.webp 2400w" sizes="(min-width: 1360px) 594px, (min-width: 720px) 46vw, 92vw" alt="The new product dialog at the pricing step, with prices, stock and discounts for each variant" width="2400" height="1707" loading="lazy" decoding="async">
+          <figcaption>Adding a product, pricing with stock and discount</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="assets/works/bridge-crm/deal-product-icon-1200.webp" srcset="assets/works/bridge-crm/deal-product-icon-1200.webp 1200w, assets/works/bridge-crm/deal-product-icon-2400.webp 2400w" sizes="(min-width: 1360px) 594px, (min-width: 720px) 46vw, 92vw" alt="A picker for the product’s icon and colour, open over the new product dialog" width="2400" height="1707" loading="lazy" decoding="async">
+          <figcaption>Adding a product, choosing its icon</figcaption>
+        </figure>
+      </section>
+
+      <section class="shots" aria-labelledby="shots-reports" data-reveal>
+        <h2 id="shots-reports">Reports</h2>
+        <figure class="shot shot--wide">
+          <img src="assets/works/bridge-crm/reports-1200.webp" srcset="assets/works/bridge-crm/reports-1200.webp 1200w, assets/works/bridge-crm/reports-2400.webp 2400w" sizes="(min-width: 1360px) 1200px, 92vw" alt="Two report screens overlapping: the reports list behind, and an activity report with a line chart in front" width="2400" height="1707" loading="lazy" decoding="async">
+          <figcaption>Reports</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="assets/works/bridge-crm/reports-customers-demography-1200.webp" srcset="assets/works/bridge-crm/reports-customers-demography-1200.webp 1200w, assets/works/bridge-crm/reports-customers-demography-2400.webp 2400w" sizes="(min-width: 1360px) 594px, (min-width: 720px) 46vw, 92vw" alt="The customers demography report: summary figures above a table of calls" width="2400" height="1707" loading="lazy" decoding="async">
+          <figcaption>Reports, customers demography</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="assets/works/bridge-crm/reports-empty-state-1200.webp" srcset="assets/works/bridge-crm/reports-empty-state-1200.webp 1200w, assets/works/bridge-crm/reports-empty-state-2400.webp 2400w" sizes="(min-width: 1360px) 594px, (min-width: 720px) 46vw, 92vw" alt="The reports start screen with report categories beside summary figures and a table" width="2400" height="1707" loading="lazy" decoding="async">
+          <figcaption>Reports, start screen</figcaption>
+        </figure>
+        <figure class="shot shot--wide">
+          <img src="assets/works/bridge-crm/reports-member-popover-1200.webp" srcset="assets/works/bridge-crm/reports-member-popover-1200.webp 1200w, assets/works/bridge-crm/reports-member-popover-2400.webp 2400w" sizes="(min-width: 1360px) 1200px, 92vw" alt="The activity report with a popover for choosing a team member, above a line chart" width="2400" height="1817" loading="lazy" decoding="async">
+          <figcaption>Reports, choosing a team member</figcaption>
+        </figure>
+      </section>
+
+      <section class="shots" aria-labelledby="shots-inventory-and-services" data-reveal>
+        <h2 id="shots-inventory-and-services">Inventory and services</h2>
+        <figure class="shot shot--wide">
+          <img src="assets/works/bridge-crm/services-inventory-1200.webp" srcset="assets/works/bridge-crm/services-inventory-1200.webp 1200w, assets/works/bridge-crm/services-inventory-2400.webp 2400w" sizes="(min-width: 1360px) 1200px, 92vw" alt="Two screens overlapping: the services board behind, and the inventory of products as cards in front" width="2400" height="1707" loading="lazy" decoding="async">
+          <figcaption>Services and inventory</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="assets/works/bridge-crm/inventory-cards-1200.webp" srcset="assets/works/bridge-crm/inventory-cards-1200.webp 1200w, assets/works/bridge-crm/inventory-cards-2400.webp 2400w" sizes="(min-width: 1360px) 594px, (min-width: 720px) 46vw, 92vw" alt="The inventory page showing products as cards, with categories in a side list" width="2400" height="1707" loading="lazy" decoding="async">
+          <figcaption>Inventory, cards view</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="assets/works/bridge-crm/service-detail-panel-1200.webp" srcset="assets/works/bridge-crm/service-detail-panel-1200.webp 1200w, assets/works/bridge-crm/service-detail-panel-2400.webp 2400w" sizes="(min-width: 1360px) 594px, (min-width: 720px) 46vw, 92vw" alt="The services board with a detail panel open for one service" width="2400" height="1707" loading="lazy" decoding="async">
+          <figcaption>Services, detail panel open</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="assets/works/bridge-crm/service-new-1200.webp" srcset="assets/works/bridge-crm/service-new-1200.webp 1200w, assets/works/bridge-crm/service-new-2400.webp 2400w" sizes="(min-width: 1360px) 594px, (min-width: 720px) 46vw, 92vw" alt="The new service dialog with its steps listed" width="2400" height="1707" loading="lazy" decoding="async">
+          <figcaption>Adding a new service</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="assets/works/bridge-crm/service-costs-1200.webp" srcset="assets/works/bridge-crm/service-costs-1200.webp 1200w, assets/works/bridge-crm/service-costs-2400.webp 2400w" sizes="(min-width: 1360px) 594px, (min-width: 720px) 46vw, 92vw" alt="A panel listing a service’s payment status, costs and discounts" width="2400" height="1707" loading="lazy" decoding="async">
+          <figcaption>Service costs and payments</figcaption>
+        </figure>
+      </section>
+
+      <section class="shots" aria-labelledby="shots-accounting" data-reveal>
+        <h2 id="shots-accounting">Accounting</h2>
+        <figure class="shot shot--wide">
+          <img src="assets/works/bridge-crm/accounting-1200.webp" srcset="assets/works/bridge-crm/accounting-1200.webp 1200w, assets/works/bridge-crm/accounting-2400.webp 2400w" sizes="(min-width: 1360px) 1200px, 92vw" alt="Two accounting screens overlapping: the account structure behind, and the general ledger in front" width="2400" height="1707" loading="lazy" decoding="async">
+          <figcaption>Accounting</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="assets/works/bridge-crm/account-structure-1200.webp" srcset="assets/works/bridge-crm/account-structure-1200.webp 1200w, assets/works/bridge-crm/account-structure-2400.webp 2400w" sizes="(min-width: 1360px) 594px, (min-width: 720px) 46vw, 92vw" alt="The account structure screen: a tree of accounts beside the transactions of the selected account" width="2400" height="1707" loading="lazy" decoding="async">
+          <figcaption>Account structure</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="assets/works/bridge-crm/general-ledger-1200.webp" srcset="assets/works/bridge-crm/general-ledger-1200.webp 1200w, assets/works/bridge-crm/general-ledger-2400.webp 2400w" sizes="(min-width: 1360px) 594px, (min-width: 720px) 46vw, 92vw" alt="The general ledger: summary figures above a table of entries" width="2400" height="1707" loading="lazy" decoding="async">
+          <figcaption>General ledger</figcaption>
+        </figure>
+      </section>
+
+      <section class="shots" aria-labelledby="shots-onboarding-and-calendar" data-reveal>
+        <h2 id="shots-onboarding-and-calendar">Onboarding and calendar</h2>
+        <figure class="shot">
+          <img src="assets/works/bridge-crm/onboarding-1200.webp" srcset="assets/works/bridge-crm/onboarding-1200.webp 1200w, assets/works/bridge-crm/onboarding-2400.webp 2400w" sizes="(min-width: 1360px) 594px, (min-width: 720px) 46vw, 92vw" alt="An onboarding step asking which sales challenges the business faces, beside a photo of a man crossing a street" width="2400" height="1707" loading="lazy" decoding="async">
+          <figcaption>Onboarding</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="assets/works/bridge-crm/mini-calendar-1200.webp" srcset="assets/works/bridge-crm/mini-calendar-1200.webp 1200w, assets/works/bridge-crm/mini-calendar-2400.webp 2400w" sizes="(min-width: 1360px) 594px, (min-width: 720px) 46vw, 92vw" alt="A calendar popover with the month on top and the day’s reminders below" width="2400" height="1707" loading="lazy" decoding="async">
+          <figcaption>Calendar popover</figcaption>
+        </figure>
+      </section>
+
+      <p class="project__end">
+        <a class="back" href="index.html#works" data-wipe>← All works</a>
+        <a class="back" href="bridge-erp.html" data-wipe="Bridge ERP">Next: Bridge ERP →</a>
+      </p>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <p>© 2026 Zahra Mohammadi</p>
+    <a href="#main">Back to top ↑</a>
+  </footer>
+</body>
+</html>
